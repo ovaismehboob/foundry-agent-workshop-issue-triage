@@ -13,6 +13,7 @@ Deploy the same Agent Framework triage agent to **Foundry Agent Service** as a *
 > - **Use your handout file `<your-id>.module7.txt`.** It holds the exact commands for your project and the shared registry. Copy them into a **new PowerShell window** (so `azd` is on the PATH) from the repository root.
 > - **Do:** 7.1 check tools, 7.2 `azd ai agent init`, 7.3 add the three `env` lines to `azure.yaml`, then the `azd env set` lines from your handout, **7.5 `azd deploy`**, and 7.6 verify deployment status. **That completes the exercise.**
 > - **Skip 7.4 (`azd provision`).** You don't have the rights for it (it fails with `AuthorizationFailed`), and without the handout values `azd` would plan a new Premium registry. The handout's `azd env set` lines point `azd` at the shared registry instead.
+> - **Use your own hosted agent name.** The registry is shared by the whole class, and the image repository takes the agent name. If two students used the same name they would overwrite each other's image. Your handout gives you a unique name, `issue-triage-hosted-<your-id>` (for example `issue-triage-hosted-s01`). Use it everywhere this module says `issue-triage-hosted-<your-id>`, and never use another student's.
 > - **Skip:** creating a registry or resource group, hosted-agent Search role assignments, invocation, runtime tests, and hosted-agent tracing. You do not need to send your agent principal ID to the instructor.
 
 ## Prerequisites
@@ -76,10 +77,12 @@ microsoft.foundry    Microsoft Foundry (Beta)     Up to date     1.0.0-beta.2   
 From the **repository root**:
 
 ```powershell
-azd ai agent init --src ./app --agent-name issue-triage-hosted --deploy-mode container `
+azd ai agent init --src ./app --agent-name issue-triage-hosted-<your-id> --deploy-mode container `
   --project-id "<project-resource-id>" --model-deployment "<model-deployment-name>" --protocol responses -e triage-lab
 ```
 Answer the prompts. When asked about a container registry, prefer an **existing** registry your instructor provides (or pass `--acr-connection <connection-name>`).
+
+> **Use a unique agent name (shared registry).** `<your-id>` is your student id from the handout (for example `s01`), so the agent is `issue-triage-hosted-s01`. `azd` names the image repository after the agent, so a unique name keeps your image separate from every other student's in the shared registry. Working alone with your own registry, use your initials instead (for example `issue-triage-hosted-ob`).
 
 > **Instructor-led workshop:** use the command in your handout file `<your-id>.module7.txt`. It adds `--no-prompt`, which is safe here because `init` only writes local files and you skip `azd provision` (the step that would create a registry). The shared registry is already set up: your instructor gave you permission to build images in it and gave your project permission to pull from it. No hosted-agent Search role assignment is needed for this deployment-only exercise.
 
@@ -127,16 +130,16 @@ azd deploy -e triage-lab
 
 ```text
 Packaging services (azd deploy)
-  (✓) Done: Packaging service issue-triage-hosted
+  (✓) Done: Packaging service issue-triage-hosted-s01
 Deploying services (azd deploy)
   (✓) Done: Building image in Azure Container Registry
-  (✓) Done: Deploying hosted agent issue-triage-hosted (version 1)
+  (✓) Done: Deploying hosted agent issue-triage-hosted-s01 (version 1)
   Waiting for agent version to become active... active
 
 SUCCESS: Your application was deployed to Azure in 2 minutes 30 seconds.
 
 Next steps:
-  - Show status:  azd ai agent show issue-triage-hosted -e triage-lab
+  - Show status:  azd ai agent show issue-triage-hosted-s01 -e triage-lab
 ```
 
 The tooling may also suggest invoking the agent. **Do not run that suggestion in this lab**; continue only with deployment verification.
@@ -148,17 +151,17 @@ The tooling may also suggest invoking the agent. **Do not run that suggestion in
 
 ### 7.6 Verify deployment status
 ```powershell
-azd ai agent show issue-triage-hosted -e triage-lab --output json
+azd ai agent show issue-triage-hosted-<your-id> -e triage-lab --output json
 ```
-Check `"status": "active"`, the `container_configuration.image`, the `environment_variables`, `agent_endpoints.responses`, and `instance_identity.principal_id` (the agent identity). In the Foundry portal, `issue-triage-hosted` appears under **Build** > **Agents** with type **Hosted**.
+Check `"status": "active"`, the `container_configuration.image` (its repository name contains your unique agent name), the `environment_variables`, `agent_endpoints.responses`, and `instance_identity.principal_id` (the agent identity). In the Foundry portal, `issue-triage-hosted-<your-id>` appears under **Build** > **Agents** with type **Hosted**.
 
 **What you should see** (trimmed JSON; your IDs and endpoints differ):
 
 ```json
 {
-  "name": "issue-triage-hosted",
+  "name": "issue-triage-hosted-s01",
   "status": "active",
-  "container_configuration": { "image": "<registry>.azurecr.io/issue-triage-hosted:1" },
+  "container_configuration": { "image": "<registry>.azurecr.io/issue-triage-hosted-s01:1" },
   "agent_endpoints": { "responses": "https://<project-endpoint>/.../responses" },
   "instance_identity": { "principal_id": "00000000-0000-0000-0000-000000000000" }
 }
@@ -177,9 +180,9 @@ If the version is not yet `active`, wait a minute and check again. The principal
 The hosted agent is not needed for Modules 8 and 9. When your instructor asks you to remove the deployment (or at the end of the lab):
 
 ```powershell
-azd ai agent delete issue-triage-hosted --force -e triage-lab
+azd ai agent delete issue-triage-hosted-<your-id> --force -e triage-lab
 ```
-`--force` terminates active sessions. Don't run `azd down` against a shared or existing project unless your instructor confirms what it deletes. In an instructor-led workshop, delete only your own hosted agent: the registry and resource group are shared and your instructor removes them. Otherwise remove the `azd`-created resource group (`rg-<environment>-foundry`, which holds the Premium container registry) and the lab resource group as described in [cost-and-cleanup.md](../cost-and-cleanup.md).
+`--force` terminates active sessions. Don't run `azd down` against a shared or existing project unless your instructor confirms what it deletes. In an instructor-led workshop, delete only your own hosted agent: the container registry is shared with the class and stays in place (never delete it or other students' images). Otherwise remove the `azd`-created resource group (`rg-<environment>-foundry`, which holds the Premium container registry) and the lab resource group as described in [cost-and-cleanup.md](../cost-and-cleanup.md).
 
 ## Expected output
 - `azd deploy` ends with the agent playground link and endpoint.

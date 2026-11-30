@@ -41,7 +41,7 @@ Do these in order at the end of the workshop.
    ```
 2. **Hosted agent** (from the repository root, where `azure.yaml` is)
    ```powershell
-   azd ai agent delete issue-triage-hosted --force -e <azd-environment>
+   azd ai agent delete issue-triage-hosted-<your-id> --force -e <azd-environment>
    ```
 3. **Lab agents** (Prompt Agent and any remaining hosted agent)
    ```powershell

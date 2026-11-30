@@ -18,7 +18,7 @@ Developers, solution architects, and technical support/operations engineers who 
 - The preview features listed under [Preview-feature risks](#preview-feature-risks).
 
 ## Architecture overview
-See [architecture.md](architecture.md). Key teaching idea: **one application, two agent styles**. The portal Prompt Agent (`issue-triage-agent`) is configuration stored in Foundry; the code-defined agent in `app/triage_desk` becomes the hosted agent (`issue-triage-hosted`). Both use the same instructions file.
+See [architecture.md](architecture.md). Key teaching idea: **one application, two agent styles**. The portal Prompt Agent (`issue-triage-agent`) is configuration stored in Foundry; the code-defined agent in `app/triage_desk` becomes the hosted agent (`issue-triage-hosted`; in a shared workshop `issue-triage-hosted-<id>`, because the registry is shared and the image repository takes the agent name). Both use the same instructions file.
 
 ## Environment preparation
 
@@ -84,6 +84,7 @@ Not needed: storage account (students use the **File** knowledge source), one se
 - Search roles apply to the whole service, so a student can change another student's knowledge base. Unique names prevent accidents only. Brief students not to touch other names.
 - Application Insights and the workspace are shared: students can see each other's traces. Acceptable only with synthetic data.
 - Students with Foundry Project Manager at **Foundry resource** scope can manage every project. The script grants it on the student's own project only.
+- **The container registry is shared too.** Container Registry Tasks Contributor is registry-wide, so a student could overwrite another student's image. Unique hosted agent names (`issue-triage-hosted-<id>`, in each student's `module7.txt`) give every student a separate image repository; brief students to keep the name from the handout.
 - **The portal's Connect button needs more than students have.** On **Build** > **Knowledge**, a student with Foundry User and Foundry Project Manager on their own project (plus Reader on the resource) sees **Connect** greyed out with "You don't have permission to perform this action in this project". In testing, adding Foundry User or Foundry Project Manager on the whole Foundry resource did **not** fix it; only Foundry Owner on the resource did, which would let students manage every project and assign roles. Instead `provision-workshop.ps1` creates the project's Cognitive Search connection itself, so students never press Connect. With that connection in place, a student with only the roles above could create a knowledge source and knowledge base, connect it to their agent, and get grounded answers (validated 26 October 2026). Connection names are unique across the whole Foundry resource, so the script names them `<search-service>-<project>`.
 - A student's portal session can go stale after you change roles. Run `provision-workshop.ps1` before students first sign in, or ask them to sign in again.
 
@@ -129,7 +130,7 @@ Run the whole lab once in the **target tenant and region**, as a user with the s
 2. Module 1: create the Prompt Agent; confirm the portal labels match the guide (**New Foundry**, **Build** > **Agents** > **New agent** > **Build an agent**, **YAML**, **Version**, **Publish**).
 3. Module 3: `python scripts/lab_state.py solution`, then `python -m triage_desk triage ISS-1009 --engine agent` and `--engine prompt-agent`.
 4. Module 4/5: knowledge source becomes **active**; `python scripts/score_triage.py --engine agent --ids EVAL-001,EVAL-003,EVAL-017,EVAL-019,EVAL-022`.
-5. Module 6: `docker build` succeeds on the training machines (check proxy/mirror access) and `/readiness` returns 200.
+5. Module 6 (optional): `docker build` succeeds on the training machines (check proxy/mirror access) and `/readiness` returns 200.
 6. Module 7: `azd ai agent init ...`, `azd deploy`, then `azd ai agent show` to verify active deployment. No hosted-agent invocation or runtime test; delete the deployment during cleanup.
 7. Module 8: guardrail creation and assignment; traces appear.
 8. Module 9: dataset upload, an evaluation run completes, a second run after the instruction change.
@@ -143,7 +144,7 @@ Record any portal differences in the [documentation gap register](#documentation
 | Student code back to starter | `python scripts/lab_state.py reset` |
 | Catch a student up | `python scripts/lab_state.py upto <step>` (for example `upto 3.5`) |
 | Remove lab agents but keep resources | `python scripts/delete_lab_agents.py` |
-| Remove hosted agent only | `azd ai agent delete issue-triage-hosted --force` |
+| Remove hosted agent only | `azd ai agent delete issue-triage-hosted-<id> --force` (or `python scripts/delete_lab_agents.py`, which finds it) |
 | Regenerate the evaluation dataset after changing issues | `python scripts/build_eval_dataset.py` |
 | Full teardown | `./scripts/cleanup-lab.ps1 -ResourceGroup <rg>` |
 

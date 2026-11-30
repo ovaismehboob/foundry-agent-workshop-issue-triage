@@ -88,7 +88,7 @@ Give each student: their account name, their pass, `sNN.env.txt` and `sNN.module
 
 During the class:
 - **Module 4.** Students create `kstriage-<id>` and `kbtriage-<id>` on the shared service. Tell them to leave other students' objects alone.
-- **Module 7.** Students deploy the hosted agent and verify its active status in 7.6. That completes the exercise. Do not collect agent principal IDs, assign hosted-agent Search roles, or ask students to invoke or test the hosted agent.
+- **Module 7.** Students deploy the hosted agent and verify its active status in 7.6. That completes the exercise. Each student must use the unique name from their `module7.txt` (`issue-triage-hosted-<id>`): the registry is shared and the image repository takes the agent name. Do not collect agent principal IDs, assign hosted-agent Search roles, or ask students to invoke or test the hosted agent.
 - **Module 8.** Use only the Prompt Agent `issue-triage-agent` for guardrail tests, traces, and monitoring. Complete its project's Application Insights connection as the instructor (Step 4); students send messages and review traces without role-administration permissions.
 - **"You don't have permission" anywhere.** First close the browser and sign in again; check the pass hasn't expired. Re-run `provision-workshop.ps1` if a student's roles or connection are missing.
 - **Quota.** If many students run evaluations or knowledge-base indexing at once, expect slowdowns; stagger Module 9.

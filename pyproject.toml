@@ -12,8 +12,8 @@ maintainers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ovaismehboob/foundry-agent-lab-issue-triage"
-Repository = "https://github.com/ovaismehboob/foundry-agent-lab-issue-triage"
+Homepage = "https://github.com/ovaismehboob/foundry-agent-workshop-issue-triage"
+Repository = "https://github.com/ovaismehboob/foundry-agent-workshop-issue-triage"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

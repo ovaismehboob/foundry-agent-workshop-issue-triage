@@ -18,7 +18,7 @@ Evaluate the triage agent with a small, human-readable synthetic dataset: review
 | Option | Used here | Notes |
 |---|---|---|
 | **Agent** target, **Individual turns**, **Existing dataset** | Yes | The portal sends each `query` to `issue-triage-agent` (the Prompt Agent) and scores the live responses. |
-| Hosted agent | No | Module 7 is deployment-only. Do not select `issue-triage-hosted` for evaluations; use the Prompt Agent `issue-triage-agent`. |
+| Hosted agent | No | Module 7 is deployment-only. Do not select your hosted agent (`issue-triage-hosted-<your-id>`) for evaluations; use the Prompt Agent `issue-triage-agent`. |
 | Dataset target (saved responses) | No | Evaluates outputs you generated earlier, without calling the agent. |
 | Local scorer | Yes | Runs the local engines and checks the exact business labels. |
 

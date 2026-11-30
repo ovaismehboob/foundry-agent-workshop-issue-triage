@@ -23,7 +23,7 @@ All data is synthetic. Contoso Telecom, its customers, areas, and incidents are 
 | 3 | [Extend the application with Microsoft Agent Framework](student/module-03-agent-framework.md) | Python |
 | 4 | [Configure Foundry IQ with Azure AI Search](student/module-04-foundry-iq-portal.md) | Portal |
 | 5 | [Use Foundry IQ from the Python application](student/module-05-foundry-iq-app.md) | Python |
-| 6 | [Containerize the application](student/module-06-containerize.md) | Docker |
+| 6 | [Containerize the application](student/module-06-containerize.md) (optional) | Docker |
 | 7 | [Deploy as a hosted agent](student/module-07-hosted-agent.md) | azd / portal |
 | 8 | [Govern and monitor with the Foundry control plane](student/module-08-control-plane.md) | Portal |
 | 9 | [Evaluate the agent with a local dataset](student/module-09-evaluation.md) | Portal + Python |
@@ -45,8 +45,8 @@ If your instructor gave you an account and a **handout**, this is your path. Eve
 | 3 | Copy the lines from your handout into `app/.env`, then do the exercises | Nothing to look up in the portal: the handout has your endpoint |
 | 4 | Create **your** knowledge source and knowledge base on the shared search service (**File upload**), connect it to your agent | Search service, roles, embedding model. **Skip** creating a search service or storage account |
 | 5 | Put your search endpoint and knowledge base name in `app/.env`, enable step 5.1, run the tests | Search roles |
-| 6 | Build and run the container (needs Docker) | - |
-| 7 | Run your handout `<your-id>.module7.txt` commands, deploy with `azd deploy`, then verify active status with `azd ai agent show`. That completes the exercise | Registry and its access. **Skip** `azd provision`, creating a registry, hosted-agent role assignments, invocation, tests, and tracing. No principal-ID handoff |
+| 6 | **Optional:** build and run the container (needs Docker; skip if your instructor says so) | - |
+| 7 | Run your handout `<your-id>.module7.txt` commands (your hosted agent name is unique, `issue-triage-hosted-<your-id>`, because the registry is shared), deploy with `azd deploy`, then verify active status with `azd ai agent show`. That completes the exercise | Registry and its access. **Skip** `azd provision`, creating a registry, hosted-agent role assignments, invocation, tests, and tracing. No principal-ID handoff |
 | 8 | Assign the instructor's guardrail to your **Prompt Agent** `issue-triage-agent`, test it, and read its traces | Instructor creates the guardrail and completes the shared Application Insights connection for your project. **Skip** resource creation, role assignment, and hosted-agent tests/tracing |
 | 9 | Upload your dataset, run the evaluation, change the instructions, compare | Judge model: use the one your instructor names |
 
@@ -58,8 +58,8 @@ If your instructor gave you an account and a **handout**, this is your path. Eve
 ## Get the lab files
 
 ```powershell
-git clone https://github.com/ovaismehboob/foundry-agent-lab-issue-triage.git
-cd foundry-agent-lab-issue-triage
+git clone https://github.com/ovaismehboob/foundry-agent-workshop-issue-triage.git
+cd foundry-agent-workshop-issue-triage
 code .
 ```
 

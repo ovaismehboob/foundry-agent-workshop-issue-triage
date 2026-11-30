@@ -473,12 +473,14 @@ if ($DryRun) {
 } else {
     New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
     $handout = foreach ($student in $students) {
+        # The registry is shared, and the image repository takes the agent name: every student needs a unique name.
+        $hostedAgentName = "issue-triage-hosted-$($student.StudentId)"
         [pscustomobject]@{
             StudentId = $student.StudentId; UserPrincipalName = $student.Upn; ProjectName = $student.Project.Name
             ProjectEndpoint = $student.Project.Endpoint; ChatDeployment = $ChatDeploymentName; EmbeddingDeployment = $EmbeddingDeploymentName
             SearchService = $SearchServiceName; SearchEndpoint = $searchEndpoint
             KnowledgeBaseName = $student.KnowledgeBase; KnowledgeSourceName = $student.KnowledgeSource
-            RegistryName = $AcrName; RegistryLoginServer = $acrLoginServer
+            RegistryName = $AcrName; RegistryLoginServer = $acrLoginServer; HostedAgentName = $hostedAgentName
         }
         $envText = @(
             "# Copy these lines into app/.env (this file contains no secrets)",
@@ -495,7 +497,8 @@ if ($DryRun) {
             "# Knowledge source: $($student.KnowledgeSource)",
             "# Knowledge base  : $($student.KnowledgeBase)",
             "# Embedding model : $EmbeddingDeploymentName",
-            "# Registry (Module 7): $AcrName"
+            "# Registry (Module 7): $AcrName (shared)",
+            "# Hosted agent name (Module 7): $hostedAgentName (unique to you; the registry is shared)"
         ) -join "`r`n"
         [System.IO.File]::WriteAllText((Join-Path $OutputDir "$($student.StudentId).env.txt"), $envText + "`r`n")
 
@@ -506,9 +509,10 @@ if ($DryRun) {
             $module7 = @(
                 "# Module 7 - hosted agent. Copy these commands; they contain no secrets.",
                 "# Run them from the repository root in a NEW PowerShell window (so that 'azd' is on the PATH).",
+                "# The registry is shared by the whole class: your hosted agent name below is unique to you. Don't change it.",
                 "",
                 "# 7.2",
-                "azd ai agent init --src ./app --agent-name issue-triage-hosted --deploy-mode container --project-id `"$projectResourceId`" --model-deployment $ChatDeploymentName --protocol responses -e triage-lab --no-prompt",
+                "azd ai agent init --src ./app --agent-name $hostedAgentName --deploy-mode container --project-id `"$projectResourceId`" --model-deployment $ChatDeploymentName --protocol responses -e triage-lab --no-prompt",
                 "",
                 "# 7.3 and 7.4: instead of 'azd provision' (you don't have the rights for it), point azd at the shared registry.",
                 "azd env set AZURE_CONTAINER_REGISTRY_ENDPOINT $acrLoginServer -e triage-lab",
@@ -525,7 +529,7 @@ if ($DryRun) {
                 "azd deploy -e triage-lab",
                 "",
                 "# 7.6: verify active deployment. This completes Module 7; do not invoke or test the hosted agent.",
-                "azd ai agent show issue-triage-hosted -e triage-lab --output json",
+                "azd ai agent show $hostedAgentName -e triage-lab --output json",
                 "# Continue with the Prompt Agent issue-triage-agent for Module 8 tests and traces."
             ) -join "`r`n"
             [System.IO.File]::WriteAllText((Join-Path $OutputDir "$($student.StudentId).module7.txt"), $module7 + "`r`n")

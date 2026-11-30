@@ -21,7 +21,7 @@ All data is synthetic. No real customers, incidents, or credentials are included
 | 3 | [Extend the app with Microsoft Agent Framework](docs/student/module-03-agent-framework.md) | Python |
 | 4 | [Configure Foundry IQ with Azure AI Search](docs/student/module-04-foundry-iq-portal.md) | Portal |
 | 5 | [Use Foundry IQ from the app](docs/student/module-05-foundry-iq-app.md) | Python |
-| 6 | [Containerize the application](docs/student/module-06-containerize.md) | Docker |
+| 6 | [Containerize the application](docs/student/module-06-containerize.md) (optional) | Docker |
 | 7 | [Deploy as a hosted agent](docs/student/module-07-hosted-agent.md) | azd |
 | 8 | [Govern and monitor with the Foundry control plane](docs/student/module-08-control-plane.md) | Portal |
 | 9 | [Evaluate the agent with a local dataset](docs/student/module-09-evaluation.md) | Portal + Python |
@@ -31,8 +31,8 @@ Start with the [student guide](docs/student-guide.md). Instructors: read the [in
 ## Quick start (Module 2, no Azure needed)
 
 ```powershell
-git clone https://github.com/ovaismehboob/foundry-agent-lab-issue-triage.git
-cd foundry-agent-lab-issue-triage
+git clone https://github.com/ovaismehboob/foundry-agent-workshop-issue-triage.git
+cd foundry-agent-workshop-issue-triage
 code .
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -88,7 +88,7 @@ The lab creates billable Azure resources (model usage, Azure AI Search, Containe
 ## Authors and maintainers
 - **Ovais Mehboob** ([@ovaismehboob](https://github.com/ovaismehboob)) - author and maintainer
 
-Contributions are welcome. Please open an issue or pull request on [GitHub](https://github.com/ovaismehboob/foundry-agent-lab-issue-triage).
+Contributions are welcome. Please open an issue or pull request on [GitHub](https://github.com/ovaismehboob/foundry-agent-workshop-issue-triage).
 
 ## License
 This project is licensed under the [MIT License](LICENSE) - Copyright (c) 2026 Ovais Mehboob.

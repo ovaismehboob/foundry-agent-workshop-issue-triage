@@ -11,7 +11,7 @@ Complete this page before Module 1. Your instructor may have prepared some items
 | Visual Studio Code + Python extension | current | All | Ctrl+/ toggles comments for the LAB STEPs. |
 | Azure CLI (`az`) | current | Modules 3-9 | `az login` provides your identity to `DefaultAzureCredential`. |
 | Azure Developer CLI (`azd`) | 1.27.1 or later | Module 7 | Install the [Foundry Dev Pack](https://learn.microsoft.com/azure/foundry/how-to/develop/install-cli-sdk), or `azd extension install azure.ai.agents`. |
-| Docker Desktop (Linux containers) | current | Modules 6-7 | Hosted agents need `linux/amd64` images. |
+| Docker Desktop (Linux containers) | current | Module 6 (optional) | Only for the local container. Module 7 builds the `linux/amd64` image remotely in Azure Container Registry, so Docker isn't needed there. |
 
 Network access is needed to: `*.services.ai.azure.com`, `*.search.windows.net`, `management.azure.com`, `login.microsoftonline.com`, the Python package index (or your organization's mirror), Docker Hub (`python:3.13-slim`), and your Azure Container Registry.
 

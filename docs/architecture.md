@@ -23,7 +23,7 @@ flowchart LR
         Model["Model deployment<br/>(e.g. gpt-5-mini)"]
         Embed["Embedding deployment"]
         Prompt["Prompt Agent<br/>issue-triage-agent"]
-        Hosted["Hosted agent<br/>issue-triage-hosted"]
+        Hosted["Hosted agent<br/>issue-triage-hosted-&lt;id&gt;"]
         Guard["Guardrail grissuetriage<br/>(preview for agents)"]
         Evals["Portal evaluations"]
         KB["Foundry IQ knowledge base kbtriage"]
@@ -75,9 +75,9 @@ flowchart LR
 | Azure Blob Storage | Optional (Module 4 option A) | Module 4 | Holds the knowledge documents when the Blob knowledge source is used; option B (File knowledge source, preview) uploads them directly to Azure AI Search |
 | Azure AI Search + Foundry IQ knowledge base | Required | Module 4 | Agentic retrieval over the knowledge documents (portal access is preview) |
 | Embedding model deployment | Required | Module 4 | Vectorization for the knowledge source |
-| Local container | Required | Module 6 | Same agent packaged for hosting |
+| Local container | Optional | Module 6 | Same agent packaged for hosting |
 | Azure Container Registry | Required | Module 7 | Stores the agent image (created or selected by `azd`) |
-| Hosted agent `issue-triage-hosted` | Required | Module 7 | Same agent running in Foundry Agent Service |
+| Hosted agent `issue-triage-hosted-<id>` | Required | Module 7 | Same agent running in Foundry Agent Service (unique name per student because the registry is shared) |
 | Guardrail `grissuetriage` | Required | Module 8 | Content safety and prompt-attack controls (agent guardrails preview) |
 | Application Insights + Log Analytics | Required | Module 8 | Prompt Agent traces and monitoring dashboard (tracing preview); no hosted-agent tests |
 | Evaluation dataset + portal evaluation + judge model | Required | Module 9 | Quality and safety evaluation |

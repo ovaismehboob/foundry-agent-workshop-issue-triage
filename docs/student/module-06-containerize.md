@@ -1,4 +1,4 @@
-# Module 6 - Containerize the application
+# Module 6 (optional) - Containerize the application
 
 ## Objective
 Package the same triage agent as a container image, run it locally, pass configuration safely, test it over the Responses protocol, read its logs, and clean up.

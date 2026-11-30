@@ -23,6 +23,9 @@ deployment/students.csv
 deployment/output/
 deployment/instructor-commands.txt
 
+# --- Instructor admin automation (tenant values, student accounts, Temporary Access Passes; never commit) ---
+/instructor/
+
 # --- Lab working files ---
 .lab-backup/
 evaluation/results/
