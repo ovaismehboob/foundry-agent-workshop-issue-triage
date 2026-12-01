@@ -54,10 +54,6 @@ Foundry resource and project, one chat model deployment (billable per token).
    > If you don't have quota for `gpt-5-mini` in your region, use another chat model your instructor approves (for example `gpt-5-nano` or `gpt-5.4-mini`), and use that name wherever this guide says `gpt-5-mini`.
 4. When the deployment finishes, the model playground opens. Record the **deployment name** (by default the model name). You can also find your deployments later under **Build** > **Models**.
 
-![Foundry model catalog showing chat models available to deploy.](https://raw.githubusercontent.com/MicrosoftLearning/mslearn-agent-quickstart/main/Instructions/Labs/media/0-foundry-models.png)
-
-*Figure 1.2 - The model catalog on the Discover > Models page. Source: Microsoft Learning (MIT license).*
-
 ### 1.4 Create the Prompt Agent
 1. Select **Build** in the top navigation. The left navigation shows **Agents**, **Models**, **Services**, **Tools**, **Knowledge**, **Memory**, **Guardrails**, **Data**, **Evaluations**, and **Fine-tune**.
 2. On the **Agents** page, select **New agent** > **Build an agent**.
@@ -73,7 +69,7 @@ Foundry resource and project, one chat model deployment (billable per token).
 
 ![Agent playground for an agent, showing Playground, Details, Traces, Monitor, and Evaluation tabs, the Version selector, Save and Publish buttons, Instructions, Tools, Knowledge, and Chat/YAML tabs.](https://raw.githubusercontent.com/MicrosoftLearning/mslearn-agent-quickstart/main/Instructions/Labs/media/agent-playground.png)
 
-*Figure 1.3 - Agent playground (the official image shows a different sample agent). Observe the **Version** selector, **Save**, **Publish**, the **Traces**/**Monitor**/**Evaluation** tabs used in Modules 8 and 9, and the **Knowledge** section used in Module 4. In the current portal you also see **Continue in code**, **Optimize (Preview)**, **Insights (Preview)**, **Memory (Preview)**, and **Guardrail (Preview)**. Source: Microsoft Learning (MIT license).*
+*Figure 1.2 - Agent playground (the official image shows a different sample agent). Observe the **Version** selector, **Save**, **Publish**, the **Traces**/**Monitor**/**Evaluation** tabs used in Modules 8 and 9, and the **Knowledge** section used in Module 4. In the current portal you also see **Continue in code**, **Optimize (Preview)**, **Insights (Preview)**, **Memory (Preview)**, and **Guardrail (Preview)**. Source: Microsoft Learning (MIT license).*
 
 ### 1.6 Test the agent with a multi-turn conversation
 In the **Chat** tab on the right of the agent playground, send the following message:
